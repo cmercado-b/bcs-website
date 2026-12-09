@@ -348,7 +348,7 @@ for (const s of services) {
 ${s.facts ? `<section style="padding:0 0 20px"><div class="wrap"><div class="stat-strip rv">${s.facts.map(f => `<div class="stat"><div class="num">${f.n}</div><div class="num-l">${f.l}</div>${f.item ? `<div class="num-s"><span class="tag">To confirm · item ${f.item}</span></div>` : ''}</div>`).join('')}</div></div></section>` : ''}
 ${s.flow ? `<section class="sec" style="padding:60px 0 0"><div class="wrap"><div class="sec-head rv"><div class="eyebrow">How it works</div><h2 style="font-size:32px">${s.slug === 'advanced-exchange' ? 'What happens when a device fails' : 'How we run your project'}</h2></div>
   <ol class="flow" data-stagger>${s.flow.map(([b, t]) => `<li><b>${b}</b>${t}</li>`).join('')}</ol></div></section>` : ''}
-<section class="sec" style="padding-top:60px"><div class="wrap cols2">
+<section class="sec" style="padding-top:60px;padding-bottom:40px"><div class="wrap"><div class="cols2">
   ${s.blocks.map(b => `<div class="panel rv"><h2>${b.h}</h2>${b.list ? `<ul class="ticks">${b.list.map(l => `<li>${l}</li>`).join('')}</ul>` : ''}${b.p ? `<p>${b.p}</p>` : ''}${b.html || ''}${b.link ? `<a class="tlink" href="${b.link[0]}">${b.link[1]} ${ic.arrow}</a>` : ''}</div>`).join('')}
 </div>
   ${related.length ? `<div class="rv" style="margin-top:50px"><div class="eyebrow">Also in ${s.group}</div><div class="links" style="display:flex;flex-wrap:wrap;gap:10px">${related.map(r => `<a class="chip" href="/services/${r.slug}/">${r.name}</a>`).join('')}<a class="chip" href="/services/">All services</a></div></div>` : ''}

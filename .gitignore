@@ -5,3 +5,6 @@ Thumbs.db
 
 # SEO crawl data and notes: client research, keep out of the public repo
 seo/
+
+# Font files for the WordPress upload (Fontshare licence: do not redistribute)
+wp/fonts/

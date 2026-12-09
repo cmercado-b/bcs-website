@@ -533,3 +533,6 @@ h3{font-weight:600;letter-spacing:-.02em}
 .hero::after{display:none}
 body:has(.hero){position:relative}
 body:has(.hero)::before{content:"";position:absolute;top:0;left:0;right:0;height:1150px;background:radial-gradient(1000px 860px at 88% -6%,rgba(31,79,224,.13),rgba(31,79,224,.05) 45%,transparent 72%);pointer-events:none;z-index:-1}
+
+/* lone last panel in a 2-col grid spans full width */
+.cols2>.panel:last-child:nth-child(odd){grid-column:1/-1}
