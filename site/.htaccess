@@ -1,0 +1,15 @@
+# 301 redirects, blueprint section 10
+RewriteEngine On
+RewriteRule ^index\.html$ / [R=301,L]
+RewriteRule ^about-us\.html$ /about-us/ [R=301,L]
+RewriteRule ^management-team\.html$ /about-us/ [R=301,L]
+RewriteRule ^contact\.html$ /contact/ [R=301,L]
+RewriteRule ^customer-service\.html$ /contact/ [R=301,L]
+RewriteRule ^4797507475$ /contact/ [R=301,L]
+RewriteRule ^case-study\.html$ /case-studies/ [R=301,L]
+RewriteRule ^repair\.html$ /services/depot-repair/ [R=301,L]
+RewriteRule ^edi-warehousing\.html$ /services/warehousing-staging/ [R=301,L]
+RewriteRule ^logistics\.html$ /services/ [R=301,L]
+RewriteRule ^hot-spares\.html$ /services/ [R=301,L]
+RewriteRule ^hotspares/index\.php$ /contact/ [R=301,L]
+RewriteRule ^login\.html$ /contact/ [R=301,L]
