@@ -16,4 +16,4 @@ Update 9 Dec 2026: a crawl of the live site shows `/project-rollouts/` and `/blo
 - `/customer_form.php`: an old service request form that is still live and indexed by Google. Ask BCS whether customers still use it and where its requests go before redirecting it to `/contact/`.
 
 - Blueprint section 13 items shown as yellow placeholders on the pages (figures in item 1, form inbox in item 14, and others).
-- Build target (WordPress theme or static hosting).
+- Build target: settled 9 Dec 2026, it goes on WordPress. Favicon, share previews, sitemap and analytics come from WordPress and its SEO plugin, so the static build does not add them. The contact form becomes a WordPress form (item 14 still decides where it sends). The redirects go into WordPress or .htaccess.
