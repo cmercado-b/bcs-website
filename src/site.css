@@ -538,3 +538,7 @@ body:has(.hero)::before{content:"";position:absolute;top:0;left:0;right:0;height
 .cols2>.panel:last-child:nth-child(odd){grid-column:1/-1}
 .onward-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
 .onward-head .tlink{margin-bottom:.4em}
+.onward-card{padding:28px 84px 30px 28px}
+.nc-go{left:auto;bottom:auto;top:24px;right:24px;width:40px;height:40px}
+.onward-card:hover .nc-go svg{transform:rotate(-45deg)}
+.nc-go svg{transition:transform .3s}
