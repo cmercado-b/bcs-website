@@ -299,7 +299,7 @@ page({ path: '/', cur: 'home',
   <div class="quotes" data-stagger>${quotes.map(([q, a]) => `<figure class="q">${ic.quote}<blockquote>${q}</blockquote><figcaption>${a}</figcaption></figure>`).join('')}</div>
 </div></section>
 
-<section class="sec" id="contact" style="padding-top:20px"><div class="wrap contact-grid">
+<section class="sec" id="contact"><div class="wrap contact-grid">
   <div class="contact-side rv"><div class="eyebrow">Contact</div><h2>Talk to our team.</h2>
     <p style="color:var(--mute);font-size:18px;margin-top:16px">Tell us about your equipment and your sites. Prefer the phone? Call us.</p>
     <a class="phone" href="${TEL}"><span class="ic">${ic.phone}</span>${PHONE}</a>
@@ -314,7 +314,7 @@ page({ path: '/solutions/', cur: 'solutions',
   desc: 'Rollout support with staging, kitting and configuration for multi-site projects, plus field support and technical operations for equipment across many locations.',
   body: `${phero({ eyebrow: 'Solutions', h1: 'Rollouts, field support and technical operations', crumb: [['/', 'Home'], [null, 'Solutions']],
     lead: 'BCS groups its nine services into three solutions, each built around a job you need done. Pick the one that matches your project, or combine them.', img: 'kits' })}
-<section class="sec" style="padding-top:30px"><div class="wrap">
+<section class="sec"><div class="wrap">
   ${solutions.map(s => `<div class="sol rv" id="${s.id}">
     <div><div class="eyebrow">Solution</div><h2>${s.name}</h2>${s.item20 ? `<p style="margin-top:12px">${tbc(20, '"Technical Operations" or "Technical Services"?')}</p>` : ''}</div>
     <div><p style="font:600 20px/1.45 var(--b);color:var(--navy)">${s.lead}</p><p style="color:var(--mute)">${s.text}</p>
@@ -330,7 +330,7 @@ page({ path: '/services/', cur: 'services',
   desc: 'Nine equipment lifecycle services: warehousing and staging, advanced exchange, depot repair, RMA management, configuration, kitting, project management, custom critical and reverse logistics.',
   body: `${phero({ eyebrow: 'Services', h1: 'Equipment lifecycle services', crumb: [['/', 'Home'], [null, 'Services']],
     lead: 'Nine services that cover your equipment from the day it arrives to the day it is recovered. Use one, or let us run them together.', img: 'technology' })}
-<section class="sec" style="padding-top:30px"><div class="wrap"><div class="svc-list" data-stagger>
+<section class="sec"><div class="wrap"><div class="svc-list" data-stagger>
   ${services.map(s => `<a class="svc-row" id="${s.anchor}" href="/services/${s.slug}/"><span class="ic">${ic[s.icon]}</span>
     <div><span class="grp">${s.group}</span><h3>${s.name}</h3><p>${s.short}</p></div><span class="more">Learn more ${ic.arrow}</span></a>`).join('')}
 </div>
@@ -345,9 +345,9 @@ for (const s of services) {
     title: `${s.title} | ${s.name} | BCS`, desc: s.lead.slice(0, 155),
     body: `${phero({ eyebrow: `Service · ${s.group}`, h1: s.name, crumb: [['/', 'Home'], ['/services/', 'Services'], [null, s.name]], lead: s.lead, img: svcImg[s.slug] })}
 ${s.facts ? `<section style="padding:0 0 20px"><div class="wrap"><div class="stat-strip rv">${s.facts.map(f => `<div class="stat"><div class="num">${f.n}</div><div class="num-l">${f.l}</div>${f.item ? `<div class="num-s"><span class="tag">To confirm · item ${f.item}</span></div>` : ''}</div>`).join('')}</div></div></section>` : ''}
-${s.flow ? `<section class="sec" style="padding:60px 0 0"><div class="wrap"><div class="sec-head rv"><div class="eyebrow">How it works</div><h2 style="font-size:32px">${s.slug === 'advanced-exchange' ? 'What happens when a device fails' : 'How we run your project'}</h2></div>
+${s.flow ? `<section class="sec"><div class="wrap"><div class="sec-head rv"><div class="eyebrow">How it works</div><h2 style="font-size:32px">${s.slug === 'advanced-exchange' ? 'What happens when a device fails' : 'How we run your project'}</h2></div>
   <ol class="flow" data-stagger>${s.flow.map(([b, t]) => `<li><b>${b}</b>${t}</li>`).join('')}</ol></div></section>` : ''}
-<section class="sec" style="padding-top:60px;padding-bottom:40px"><div class="wrap"><div class="cols2">
+<section class="sec"><div class="wrap"><div class="cols2">
   ${s.blocks.map(b => `<div class="panel rv"><h2>${b.h}</h2>${b.list ? `<ul class="ticks">${b.list.map(l => `<li>${l}</li>`).join('')}</ul>` : ''}${b.p ? `<p>${b.p}</p>` : ''}${b.html || ''}${b.link ? `<a class="tlink" href="${b.link[0]}">${b.link[1]} ${ic.arrow}</a>` : ''}</div>`).join('')}
 </div>
 </div></section>
@@ -360,7 +360,7 @@ for (const x of industries) {
   page({ path: `/industries/${x.slug}/`, cur: 'industries',
     title: `${x.title} | BCS`, desc: x.lead.slice(0, 155),
     body: `${phero({ eyebrow: `Industries · ${x.name}`, h1: x.h1, crumb: [['/', 'Home'], [null, 'Industries'], [null, x.name]], lead: x.lead, img: x.slug })}
-<section class="sec" style="padding-top:40px"><div class="wrap">
+<section class="sec"><div class="wrap">
   <div class="sec-head rv"><div class="eyebrow">Your equipment</div><h2>What we do with it.</h2>
     <p>Where we do the hands-on work, and where we manage the process with the manufacturer.</p></div>
   <div class="cols2">
@@ -370,13 +370,13 @@ for (const x of industries) {
       : `<p>For equipment we don't repair, we can still manage the exchange, the logistics and the warranty claim with the manufacturer. Ask our team what applies to yours.</p>`}</div>
   </div>
 </div></section>
-<section class="sec" style="padding-top:0"><div class="wrap">
+<section class="sec"><div class="wrap">
   <div class="sec-head rv"><div class="eyebrow">Example</div><h2>${x.caseStudy ? 'Proof from a retail program.' : `A ${x.name.toLowerCase()} example.`}</h2></div>
   ${x.caseStudy ? `<a class="casecard rv" href="/case-studies/retail-card-reader-diagnostics/"><div class="ph">${photo('retail')}</div>
     <div class="body"><div class="eyebrow line">Case study · Retail</div><div class="big">4 in 10</div><h3>returned card readers had no fault.</h3><p style="color:var(--mute);margin-top:10px">We tested returns before they went to the manufacturer, so only faulty readers were sent on.</p><span class="more">Read the case study ${ic.arrow}</span></div></a>`
   : `<div class="rv">${tbcBlock(x.example, `${x.name} example`, `One real example: the equipment and what BCS did, without naming the customer. So far BCS has named "networking gear, PCs" for ${x.name.toLowerCase()}.`)}</div>`}
 </div></section>
-<section class="sec" style="padding-top:0"><div class="wrap">
+<section class="sec"><div class="wrap">
   <div class="sec-head rv"><div class="eyebrow">Services for ${x.name}</div><h2>Where most ${x.name.toLowerCase()} customers start.</h2></div>
   <div class="svc-list" data-stagger>${x.svcs.map(k => { const s = svc[k]; return `<a class="svc-row" href="/services/${s.slug}/"><span class="ic">${ic[s.icon]}</span><div><h3>${s.name}</h3><p>${s.short}</p></div><span class="more">Learn more ${ic.arrow}</span></a>`; }).join('')}</div>
 </div></section>
@@ -390,13 +390,13 @@ page({ path: '/asset-lifecycle/', cur: 'lifecycle',
   desc: 'Asset lifecycle management covers your equipment from arrival to recovery. With BCS you can start at any stage: deployment support, storage, configuration, support, repair, recovery or replacement.',
   body: `${phero({ eyebrow: 'Asset lifecycle', h1: 'Asset lifecycle management, from any starting point', crumb: [['/', 'Home'], [null, 'Asset Lifecycle']],
     lead: 'Asset lifecycle management means one partner looks after your equipment from the day it arrives to the day it is recovered. You can start with us at any stage and add the rest when it suits you.', img: 'scanner' })}
-<section class="sec" style="padding-top:30px"><div class="wrap cover-grid">
+<section class="sec"><div class="wrap cover-grid">
   ${orbit}
   <div class="rv"><div class="eyebrow">Not a fixed sequence</div><h2>Every stage connects to one partner.</h2>
     <p style="color:var(--mute);font-size:18px;margin-top:16px">Some customers start with advanced exchange. Others start with a rollout, or with returns that keep coming back with no fault. Each stage works on its own and links to the rest.</p>
     <p style="color:var(--mute);font-size:18px">What we do depends on the equipment. Where we don't repair it ourselves, we manage the exchange and the warranty claim with the manufacturer.</p></div>
 </div></section>
-<section class="sec" style="padding-top:0"><div class="wrap"><div class="stage-cards" data-stagger>
+<section class="sec"><div class="wrap"><div class="stage-cards" data-stagger>
   ${stages.map(s => `<div class="stage-card" id="${s.id}"><div class="top"><span class="ic">${ic[s.icon]}</span><h3>${s.name}</h3></div><p>${s.text}</p>
     ${s.item ? `<p>${tbc(s.item, 'recycling or disposal: does BCS do it, or recover only?')}</p>` : ''}
     <div class="links">${s.svcs.map(k => `<a class="chip" href="/services/${k}/">${svc[k].name}</a>`).join('')}</div></div>`).join('')}
@@ -410,7 +410,7 @@ page({ path: '/case-studies/', cur: 'cases',
   desc: 'How BCS manages equipment for organizations with many locations. Case study: cutting no-fault-found returns on card readers.',
   body: `${phero({ eyebrow: 'Case studies', h1: 'Case studies', crumb: [['/', 'Home'], [null, 'Case Studies']],
     lead: 'Real programs, described without naming the customer. Each one shows what we did and what changed.', img: 'retail' })}
-<section class="sec" style="padding-top:30px"><div class="wrap">
+<section class="sec"><div class="wrap">
   <a class="casecard rv" href="/case-studies/retail-card-reader-diagnostics/"><div class="ph">${photo('retail')}</div>
     <div class="body"><div class="eyebrow line">Retail · Depot repair · RMA</div><h2 style="font-size:32px">Cutting no-fault-found returns on card readers</h2><div class="big">4 in 10</div><p style="color:var(--mute)">returned card readers had no fault once we tested them.</p><span class="more">Read the case study ${ic.arrow}</span></div></a>
 </div></section>
@@ -427,7 +427,7 @@ page({ path: '/case-studies/retail-card-reader-diagnostics/', cur: 'cases',
   <div class="stat"><div class="num-l">Customer</div><div style="margin-top:8px">${tbc(4, 'how to describe them, e.g. "a national retailer"')}</div></div>
   <div class="stat"><div class="num-l">Total saved</div><div style="margin-top:8px">${tbc(4, 'figure needed')}</div></div>
 </div></div></section>
-<section class="sec" style="padding-top:60px"><div class="wrap prose rv">
+<section class="sec"><div class="wrap prose rv">
   <h2>The challenge</h2>
   <p>Store card readers that seemed to fail went back to the manufacturer under warranty. Every return cost money and time, and nobody knew how many were really broken.</p>
   <h2>What we did</h2>
@@ -451,7 +451,7 @@ page({ path: '/about-us/', cur: 'about',
   <div class="stat"><div class="num">36</div><div class="num-l">years in business (founded 1990)</div></div>
   <div class="stat"><div class="num">75,000 ft²</div><div class="num-l">warehouse</div><div class="num-s"><span class="tag">To confirm · item 6</span></div></div>
 </div></div></section>
-<section class="sec" style="padding-top:60px"><div class="wrap cols2">
+<section class="sec"><div class="wrap cols2">
   <div class="prose rv"><h2>History</h2>
     <p>Founded in 1990, BCS grew from a small one-man computer repair service into an organization with a broad range of services. From the start, BCS earned a reputation for getting the job done and for looking after its customers.</p>
     <p>Our roots are in technology, logistics, warehousing and project management. Today most of our work is for retail, and we serve technology, health care and manufacturing too.</p>
@@ -463,7 +463,7 @@ page({ path: '/about-us/', cur: 'about',
     ${tbcBlock(15, 'company name', 'How the copy names the company ("BCS", "BCS Partners" or "BCS Partner") and which logo is current. This draft uses "BCS".')}
   </div>
 </div></section>
-<section class="sec" style="padding-top:0"><div class="wrap">
+<section class="sec"><div class="wrap">
   <div class="sec-head rv"><div class="eyebrow">Testimonials</div><h2>In our customers' words.</h2></div>
   <div class="quotes" data-stagger>${quotes.map(([q, a]) => `<figure class="q">${ic.quote}<blockquote>${q}</blockquote><figcaption>${a}</figcaption></figure>`).join('')}</div>
 </div></section>
@@ -475,7 +475,7 @@ page({ path: '/contact/', cur: 'contact',
   title: 'Contact BCS | Talk to our team',
   desc: `Talk to the BCS team about your equipment and your sites. Call ${PHONE} or send a short message.`,
   body: `
-<section class="sec" style="padding-top:70px"><div class="wrap contact-grid">
+<section class="sec"><div class="wrap contact-grid">
   <div class="contact-side">${crumbs([['/', 'Home'], [null, 'Contact']])}<div class="eyebrow">Contact</div><h1 style="font-size:clamp(38px,4.6vw,60px)">Talk to our team</h1>
     <p style="color:var(--mute);font-size:19px;margin-top:20px">Tell us about your equipment and your sites, and the right person at BCS will get back to you. Prefer the phone? Call us.</p>
     <a class="phone" href="${TEL}"><span class="ic">${ic.phone}</span>${PHONE}</a>

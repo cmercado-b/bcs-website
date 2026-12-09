@@ -542,3 +542,13 @@ body:has(.hero)::before{content:"";position:absolute;top:0;left:0;right:0;height
 .nc-go{left:auto;bottom:auto;top:24px;right:24px;width:40px;height:40px}
 .onward-card:hover .nc-go svg{transform:rotate(-45deg)}
 .nc-go svg{transition:transform .3s}
+
+/* ---- spacing scale: one gap between sections ---- */
+:root{--gap:clamp(72px,7.5vw,112px)}
+.sec{padding:var(--gap) 0}
+/* two plain sections in a row share one gap instead of stacking two */
+.sec:not(.chapter):not(.help) + .sec:not(.chapter):not(.help){padding-top:0}
+/* page intro to first content: a bit tighter */
+.phero{padding-bottom:40px}
+.phero + .sec,.phero + section:not(.sec) + .sec,main > .sec:first-child{padding-top:calc(var(--gap) * .6)}
+.onward{padding-bottom:40px}
