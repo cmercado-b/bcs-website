@@ -9,7 +9,11 @@
 
 `node src/check.mjs` fails if any page links to either kept page or if a redirect is added for them.
 
+Update 9 Dec 2026: a crawl of the live site shows `/project-rollouts/` and `/blog/` already return 404, so there is nothing to keep. The check stays in place in case BCS restores either page.
+
 ## Still open
+
+- `/customer_form.php`: an old service request form that is still live and indexed by Google. Ask BCS whether customers still use it and where its requests go before redirecting it to `/contact/`.
 
 - Blueprint section 13 items shown as yellow placeholders on the pages (figures in item 1, form inbox in item 14, and others).
 - Build target (WordPress theme or static hosting).

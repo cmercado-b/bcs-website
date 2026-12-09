@@ -2,3 +2,6 @@ node_modules/
 .DS_Store
 Thumbs.db
 .claude/settings.local.json
+
+# SEO crawl data and notes: client research, keep out of the public repo
+seo/
