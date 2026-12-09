@@ -126,6 +126,7 @@ export const industries = [
     lead: 'We stage, configure, repair and exchange servers, network gear and computers for organizations that run them across many sites. You get one partner for storage, configuration, exchange and returns.',
     hands: ['Servers, computers and network gear', 'Handheld scanners and mobile computers', 'Security cameras and access control'],
     proc: null,
+    example: 16,
     svcs: ['warehousing-staging', 'configuration', 'advanced-exchange', 'depot-repair'] },
   { slug: 'health-care', name: 'Health Care', art: 'cart', photo: 'computer cart',
     card: 'Hospital computer carts and IT equipment. For medical devices, we manage the exchange and the warranty claim.',

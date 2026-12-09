@@ -7,7 +7,7 @@ const pages = ['/', '/solutions/', '/services/', '/services/warehousing-staging/
   '/about-us/', '/contact/'];
 const banned = [/\binstall/i, /on-site/i, /\bonsite\b/i, /technician/i, /\btraining\b/i, /government/i, /defen[cs]e/i, /Technology Deployment/,
   /120K\+/, /50\+/, /99\.9%/, /60,000\+/, /110,000\+/, /1M\+/, /98%/, /over 20 years/i, /source the right assets/i, /Capabilities/,
-  /—/, /Ã|Â|â€/, /Photo to come: (?!.*BCS facility)/, /\belevate/i, /\bunlock/i, /seamless/i, /Project Rollouts/, />Blog</, /Hot Spares/i, /Management Team/i];
+  /—/, /Ã|Â|â€/, /item undefined/, /Photo to come: (?!.*BCS facility)/, /\belevate/i, /\bunlock/i, /seamless/i, /Project Rollouts/, />Blog</, /Hot Spares/i, /Management Team/i];
 let bad = 0;
 const links = new Set();
 for (const p of pages) {
