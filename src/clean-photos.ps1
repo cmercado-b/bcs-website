@@ -1,4 +1,4 @@
-﻿# Paints out brand names and screen content in the stock photos (blueprint: no logos, no data on screens).
+# Paints out brand names and screen content in the stock photos (blueprint: no logos, no data on screens).
 # Coordinates are in original pixels. Writes cleaned copies to site-ready names in src/img.
 Add-Type -AssemblyName System.Drawing
 $dir = Join-Path $PSScriptRoot 'img'
@@ -41,7 +41,7 @@ Clean 'ind-health-care.jpg' 'p-health-care.jpg' @(@{ p = @(250,138, 894,216, 894
 # Handheld scanner: brand on device and dock, demo sticker
 Clean 'scanner.jpg' 'p-scanner.jpg' @(@{ p = (Get-Rect 818 772 912 806); c = @(32,33,36) }, @{ from = @(660,1730,722,1796); to = @(588,1730) }, @{ from = @(756,1696,876,1756); to = @(880,1696) })
 Copy-Item (Join-Path $dir 'hero-servers.jpg') (Join-Path $dir 'p-technology.jpg') -Force
-Copy-Item (Join-Path $dir 'ind-technology.jpg') (Join-Path $dir 'p-hero.jpg') -Force
+Copy-Item (Join-Path $dir 'hero-aisle.jpg') (Join-Path $dir 'p-hero.jpg') -Force
 Copy-Item (Join-Path $dir 'kits.jpg') (Join-Path $dir 'p-kits.jpg') -Force
 Copy-Item (Join-Path $dir 'box-single.jpg') (Join-Path $dir 'p-box.jpg') -Force
 'done'

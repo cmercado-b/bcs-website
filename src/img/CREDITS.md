@@ -5,7 +5,7 @@ Brand names, logos and screen content were painted out with `src/clean-photos.ps
 
 | File | Used for | Source |
 |---|---|---|
-| p-hero.jpg | Home hero (slide 6 frame) | Unsplash photo-1663932210347 (switches, cabling) |
+| p-hero.jpg | Home hero (slide 6 frame) | Unsplash photo-1790891526007 (warehouse aisle) |
 | p-technology.jpg | Technology card and pages | Unsplash photo-1762163516269 (rack server) |
 | p-health-care.jpg | Health Care | Pexels 9574336 (workstation; stand-in, no free computer-cart photo found) |
 | p-manufacturing.jpg | Manufacturing | Unsplash photo-1697071612388 (PLC) |

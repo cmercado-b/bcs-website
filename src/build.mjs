@@ -124,7 +124,7 @@ const crumbs = list => `<div class="crumbs">${list.map(([h, t]) => h ? `<a href=
 // Stock photos (Unsplash / Pexels, free licence) stand in until BCS supplies product shots.
 // Brand names and screen content were painted out (src/clean-photos.ps1). See src/img/CREDITS.md.
 const PHOTOS = {
-  hero: 'Network switches in a rack, cabled', technology: 'Front of a rack server with drive bays',
+  hero: 'Warehouse aisle with tall shelving and boxed equipment', technology: 'Front of a rack server with drive bays',
   'health-care': 'Computer workstation on a medical equipment station', manufacturing: 'Programmable logic controller (PLC)',
   retail: 'Card payment terminal', scanner: 'Handheld mobile computer in its charging dock',
   kits: 'Two packed boxes, ready to ship', box: 'Packed boxes on a plain surface',
@@ -190,11 +190,11 @@ const pt = (cx, cy, r, deg) => [cx + r * Math.cos(deg * Math.PI / 180), cy + r *
 const arc = (cx, cy, r, a0, a1) => { const [x0, y0] = pt(cx, cy, r, a0), [x1, y1] = pt(cx, cy, r, a1); return `M${x0} ${y0}A${r} ${r} 0 0 1 ${x1} ${y1}`; };
 const slide6Frame = `<div class="s6">
   <div class="s6-frame">${photo('hero', true)}</div>
-  <svg class="s6-arc" viewBox="0 0 600 640" aria-hidden="true">
-    <path d="${arc(300, 330, 352, 190, 262)}" fill="none" stroke="#9aa6bf" stroke-width="1.4" stroke-dasharray="3 6"/>
-    <path d="${arc(300, 330, 312, -128, 38)}" fill="none" stroke="#1f4fe0" stroke-width="2.2" stroke-linecap="round"/>
-    ${[-128, -84, -38, 4, 38].map((a, k) => { const [x, y] = pt(300, 330, 312, a); return `<circle cx="${x}" cy="${y}" r="${k === 0 ? 9 : 7}" fill="#1f4fe0" stroke="#fff" stroke-width="3"/>`; }).join('')}
-    ${[200, 232].map(a => { const [x, y] = pt(300, 330, 352, a); return `<circle cx="${x}" cy="${y}" r="3.5" fill="#9aa6bf"/>`; }).join('')}
+  <svg class="s6-arc" viewBox="0 0 600 760" aria-hidden="true">
+    <path d="${arc(309, 262, 332, 192, 262)}" fill="none" stroke="#9aa6bf" stroke-width="1.4" stroke-dasharray="3 6"/>
+    <path d="${arc(309, 262, 292, -128, 34)}" fill="none" stroke="#1f4fe0" stroke-width="2.2" stroke-linecap="round"/>
+    ${[-128, -84, -38, 2, 34].map((a, k) => { const [x, y] = pt(309, 262, 292, a); return `<circle cx="${x}" cy="${y}" r="${k === 0 ? 9 : 7}" fill="#1f4fe0" stroke="#fff" stroke-width="3"/>`; }).join('')}
+    ${[202, 234].map(a => { const [x, y] = pt(309, 262, 332, a); return `<circle cx="${x}" cy="${y}" r="3.5" fill="#9aa6bf"/>`; }).join('')}
   </svg>
   ${stock}
 </div>`;

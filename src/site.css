@@ -504,3 +504,10 @@ h3{font-weight:600;letter-spacing:-.02em}
   .hero-kit{margin-top:26px}.hk-row a{font-size:13.5px;padding:9px 12px}
   .onward{padding:70px 0 20px}
 }
+
+/* Hero frame matches the height of the hero text (desktop); keeps a fixed shape when stacked */
+.hero-grid{align-items:stretch}
+.s6{aspect-ratio:auto;height:100%;min-height:560px}
+.s6-frame{top:0;bottom:0;left:9%;right:6%}
+.s6-arc{height:100%}
+@media (max-width:1180px){.s6{height:auto;min-height:0;aspect-ratio:600/760}}
