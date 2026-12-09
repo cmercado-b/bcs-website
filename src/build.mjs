@@ -176,9 +176,9 @@ const DEST = {
 };
 const svcDest = slug => { const s = services.find(v => v.slug === slug); return [`/services/${s.slug}/`, 'Service', s.name, s.short]; };
 const indDest = slug => { const x = industries.find(v => v.slug === slug); return [`/industries/${x.slug}/`, 'Industry', x.name, x.card]; };
-const whereNext = (items, h = 'Where to next') => `
+const whereNext = (items, h = 'Where to next', all) => `
 <section class="sec onward"><div class="wrap">
-  <div class="onward-head rv"><div class="eyebrow">Keep exploring</div><h2>${h}</h2></div>
+  <div class="onward-head rv"><div><div class="eyebrow">Keep exploring</div><h2>${h}</h2></div>${all ? `<a class="tlink" href="${all[0]}">${all[1]} ${ic.arrow}</a>` : ''}</div>
   <div class="onward-grid" data-stagger>${items.map(([href, label, title, text]) => `
     <a class="onward-card" href="${href}"><span class="nc-l">${label}</span><b>${title}</b><span class="nc-t">${text}</span><span class="nc-go">${ic.arrow}</span></a>`).join('')}
   </div>
@@ -341,7 +341,6 @@ ${ctaBand()}` });
 
 /* ---------------- SERVICE PAGES ---------------- */
 for (const s of services) {
-  const related = services.filter(x => x.group === s.group && x.slug !== s.slug).slice(0, 3);
   page({ path: `/services/${s.slug}/`, cur: 'services',
     title: `${s.title} | ${s.name} | BCS`, desc: s.lead.slice(0, 155),
     body: `${phero({ eyebrow: `Service · ${s.group}`, h1: s.name, crumb: [['/', 'Home'], ['/services/', 'Services'], [null, s.name]], lead: s.lead, img: svcImg[s.slug] })}
@@ -351,9 +350,8 @@ ${s.flow ? `<section class="sec" style="padding:60px 0 0"><div class="wrap"><div
 <section class="sec" style="padding-top:60px;padding-bottom:40px"><div class="wrap"><div class="cols2">
   ${s.blocks.map(b => `<div class="panel rv"><h2>${b.h}</h2>${b.list ? `<ul class="ticks">${b.list.map(l => `<li>${l}</li>`).join('')}</ul>` : ''}${b.p ? `<p>${b.p}</p>` : ''}${b.html || ''}${b.link ? `<a class="tlink" href="${b.link[0]}">${b.link[1]} ${ic.arrow}</a>` : ''}</div>`).join('')}
 </div>
-  ${related.length ? `<div class="rv" style="margin-top:50px"><div class="eyebrow">Also in ${s.group}</div><div class="links" style="display:flex;flex-wrap:wrap;gap:10px">${related.map(r => `<a class="chip" href="/services/${r.slug}/">${r.name}</a>`).join('')}<a class="chip" href="/services/">All services</a></div></div>` : ''}
 </div></section>
-${whereNext([...services.filter(v => v.group === s.group && v.slug !== s.slug).slice(0, 2).map(v => svcDest(v.slug)), DEST.about], 'Related to ' + s.name)}
+${whereNext([...services.filter(v => v.group === s.group && v.slug !== s.slug).slice(0, 2).map(v => svcDest(v.slug)), DEST.about], 'Related to ' + s.name, ['/services/', 'All services'])}
 ${ctaBand()}` });
 }
 

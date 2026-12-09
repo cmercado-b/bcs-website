@@ -536,3 +536,5 @@ body:has(.hero)::before{content:"";position:absolute;top:0;left:0;right:0;height
 
 /* lone last panel in a 2-col grid spans full width */
 .cols2>.panel:last-child:nth-child(odd){grid-column:1/-1}
+.onward-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.onward-head .tlink{margin-bottom:.4em}
