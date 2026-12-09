@@ -1,4 +1,4 @@
-import { mkdirSync, writeFileSync, copyFileSync, rmSync, readdirSync } from 'node:fs';
+import { mkdirSync, writeFileSync, copyFileSync, rmSync, readdirSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { art } from './art.mjs';
@@ -59,7 +59,7 @@ const footer = () => `
       <a class="foot-tile" href="${TEL}"><span class="ft-ic">${ic.phone}</span><span><small>Call us</small><b>${PHONE}</b></span><span class="ft-go">${ic.arrow}</span></a>
       <a class="foot-tile" href="mailto:${EMAIL}"><span class="ft-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></span><span><small>Email</small><b>${EMAIL}</b></span><span class="ft-go">${ic.arrow}</span></a>
       <a class="foot-tile" href="${PORTAL}" target="_blank" rel="noopener"><span class="ft-ic">${ic.shield}</span><span><small>Existing clients</small><b>Client Portal</b></span><span class="ft-go">${ic.ext}</span></a>
-      <a class="btn foot-cta" href="/contact/">Talk to our team ${ic.arrow}</a>
+      <a class="btn foot-cta" href="/contact/">Talk to our team<span class="fc-go">${ic.arrow}</span></a>
     </div>
   </div>
   <div class="foot-grid">
@@ -95,8 +95,17 @@ ${footer()}
 </body></html>`;
   const dir = join(OUT, path);
   mkdirSync(dir, { recursive: true });
-  writeFileSync(join(dir, 'index.html'), html);
+  writeFileSync(join(dir, 'index.html'), forPreview(html));
 };
+
+// Preview build for GitHub Pages: BASE=/bcs-website node src/build.mjs
+// Prefixes every root-relative link with BASE and keeps the draft out of search engines.
+const BASE = (process.env.BASE || '').replace(/\/$/, '');
+function forPreview(html) {
+  if (!BASE) return html;
+  return html.replace(/\b(href|src|action)="\/(?!\/)/g, `$1="${BASE}/`)
+    .replace('<meta charset="utf-8">', '<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">');
+}
 
 const ctaBand = (h = 'Tell us what you need managed.', p = 'Tell us about your equipment and your sites. The right person at BCS will get back to you.') => `
 <section class="cta-band"><div class="wrap"><div class="cta-in rv">
@@ -438,4 +447,17 @@ ${redirects.map(([f, t]) => `RewriteRule ^${f.slice(1).replace(/\./g, '\\.')}$ $
 `);
 writeFileSync(join(OUT, '_redirects'), redirects.map(([f, t]) => `${f} ${t} 301`).join('\n') + '\n');
 writeFileSync(join(OUT, 'redirects.json'), JSON.stringify(redirects, null, 1));
-console.log('Built', OUT);
+
+if (BASE) {
+  // GitHub Pages has no server redirects: stand in with small forwarding pages at the old URLs.
+  for (const [f, t] of redirects) {
+    if (/\.[a-z0-9]+$/i.test(f)) continue;
+    const dir = join(OUT, f); mkdirSync(dir, { recursive: true });
+    if (existsSync(join(dir, 'index.html'))) continue;
+    writeFileSync(join(dir, 'index.html'), `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Moved</title><meta http-equiv="refresh" content="0;url=${BASE}${t}"><link rel="canonical" href="${BASE}${t}"></head><body><p>This page has moved to <a href="${BASE}${t}">${t}</a>.</p></body></html>`);
+  }
+  writeFileSync(join(OUT, '.nojekyll'), '');
+  writeFileSync(join(OUT, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
+  writeFileSync(join(OUT, '404.html'), `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Page not found | BCS</title><link rel="stylesheet" href="${BASE}/assets/site.css"></head><body><main class="wrap" style="padding:120px 24px"><h1>Page not found.</h1><p style="margin:18px 0 28px">This page is not part of the preview.</p><a class="btn" href="${BASE}/">Go to the home page</a></main></body></html>`);
+}
+console.log('Built', OUT, BASE ? `(preview, base ${BASE})` : '');
