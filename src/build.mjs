@@ -1,7 +1,14 @@
 import { mkdirSync, writeFileSync, copyFileSync, rmSync, readdirSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { art } from './art.mjs';
+// Industry icons: 24px stroke icons, same weight as the rest of the icon set.
+const IND_IC = (() => { const w = p => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>';
+  return {
+    technology: w('<rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01M11 7.5h6M11 16.5h6"/>'),
+    'health-care': w('<rect x="4" y="3" width="16" height="11" rx="2"/><path d="M12 5.8v5.4M9.3 8.5h5.4M8 14v4.5M16 14v4.5M5.5 18.5h13"/><circle cx="7" cy="21" r="1"/><circle cx="17" cy="21" r="1"/>'),
+    manufacturing: w('<path d="M3 21V10.5l5 3.2v-3.2l5 3.2v-3.2l5 3.2V4h3v17z"/><path d="M7 17.5h2M11.5 17.5h2M16 17.5h1"/>'),
+    retail: w('<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><rect x="8.5" y="5" width="7" height="5" rx="1"/><path d="M9.5 13.5h.01M12 13.5h.01M14.5 13.5h.01M9.5 16.5h.01M12 16.5h.01M14.5 16.5h.01"/>'),
+  }; })();
 import * as C from './content.mjs';
 const { tbc, tbcBlock, ic, services, svc, industries, stages, solutions, quotes, redirects, PHONE, TEL, EMAIL, PORTAL, ADDRESS } = C;
 
@@ -27,7 +34,7 @@ const header = cur => `
     <li><a href="/solutions/"${cur === 'solutions' ? ' aria-current="page"' : ''}>Solutions</a></li>
     <li><a href="/services/"${cur === 'services' ? ' aria-current="page"' : ''}>Services</a></li>
     <li class="has-dd${cur === 'industries' ? ' cur' : ''}"><button type="button" aria-expanded="false" aria-controls="dd-ind">Industries ${ic.chev}</button>
-      <div class="dd" id="dd-ind">${industries.map(x => `<a href="/industries/${x.slug}/"><span class="ic">${art[x.art]}</span><span><b>${x.name}</b><small>${x.card.split('.')[0]}.</small></span></a>`).join('')}</div></li>
+      <div class="dd" id="dd-ind">${industries.map(x => `<a href="/industries/${x.slug}/"><span class="ic">${IND_IC[x.slug]}</span><span><b>${x.name}</b><small>${x.card.split('.')[0]}.</small></span></a>`).join('')}</div></li>
     <li><a href="/asset-lifecycle/"${cur === 'lifecycle' ? ' aria-current="page"' : ''}>Asset Lifecycle</a></li>
     <li><a href="/case-studies/"${cur === 'cases' ? ' aria-current="page"' : ''}>Case Studies</a></li>
     <li><a href="/about-us/"${cur === 'about' ? ' aria-current="page"' : ''}>About Us</a></li>
@@ -146,6 +153,37 @@ const contactForm = (id = 'form') => `
 
 const nextSteps = tbcBlock(19, '"What happens next" steps', 'Three short steps beside the form (who replies, how soon, what the first call covers). Waiting for BCS to say yes or no, and the reply time from item 14.');
 
+/* ---------------- JOURNEY ---------------- */
+// Homepage "start with what you need": the job in the visitor's words, then the service page that does it.
+const NEEDS = [
+  ['kitting-consolidation', 'Roll out equipment to many sites', 'One complete kit per site, shipped on schedule.'],
+  ['advanced-exchange', 'Replace failed devices fast', 'A working unit ships before the failed one comes back.'],
+  ['depot-repair', 'Test and repair returns', 'Find the units with no fault before you pay for repairs.'],
+  ['rma-management', 'Handle warranty claims', 'We file and track claims with each manufacturer.'],
+  ['warehousing-staging', 'Store and stage stock', 'Secure storage, tagged and tracked unit by unit.'],
+  ['reverse-logistics', 'Take back old equipment', 'Equipment recovered from your sites and processed.'],
+];
+
+// "Where to next": every page ends with 2-3 onward routes before the contact band, so a visitor who
+// is not ready to talk yet still has a next step (blueprint section 8 flows).
+const DEST = {
+  lifecycle: ['/asset-lifecycle/', 'How it works', 'Asset Lifecycle', 'Seven stages, from delivery to recovery. Start with us at any one.'],
+  services: ['/services/', 'All services', 'Services', 'Nine services, each with its own short page.'],
+  solutions: ['/solutions/', 'Solutions', 'Rollouts, field support and technical operations', 'Services grouped around the job you need done.'],
+  caseStudy: ['/case-studies/retail-card-reader-diagnostics/', 'Case study', 'Card-reader returns', 'How testing returns first found 4 in 10 had no fault.'],
+  about: ['/about-us/', 'About BCS', 'Since 1990', 'Who we are, and how a one-man repair service became BCS.'],
+  contact: ['/contact/', 'Talk to us', 'Tell us what you need managed', 'A short form, or call ' + PHONE + '.'],
+};
+const svcDest = slug => { const s = services.find(v => v.slug === slug); return [`/services/${s.slug}/`, 'Service', s.name, s.short]; };
+const indDest = slug => { const x = industries.find(v => v.slug === slug); return [`/industries/${x.slug}/`, 'Industry', x.name, x.card]; };
+const whereNext = (items, h = 'Where to next') => `
+<section class="sec onward"><div class="wrap">
+  <div class="onward-head rv"><div class="eyebrow">Keep exploring</div><h2>${h}</h2></div>
+  <div class="onward-grid" data-stagger>${items.map(([href, label, title, text]) => `
+    <a class="onward-card" href="${href}"><span class="nc-l">${label}</span><b>${title}</b><span class="nc-t">${text}</span><span class="nc-go">${ic.arrow}</span></a>`).join('')}
+  </div>
+</div></section>`;
+
 /* ---------------- HOME ---------------- */
 // Slide 6: one large product photo in an arched, rounded frame, with a thin blue arc and dots across it.
 const pt = (cx, cy, r, deg) => [cx + r * Math.cos(deg * Math.PI / 180), cy + r * Math.sin(deg * Math.PI / 180)].map(n => +n.toFixed(1));
@@ -177,9 +215,13 @@ page({ path: '/', cur: 'home',
   <div>
     <div class="eyebrow">Asset management and logistics</div>
     <h1><span class="ln">We manage every asset.</span><span class="ln blue">Every stage.</span></h1>
-    <p class="lead">For organizations with high-value or high-volume equipment across many locations. We store, configure, exchange, repair and recover it, as one accountable partner.</p>
+    <p class="lead">BCS looks after the equipment your business runs on. We store it, set it up, ship it to your sites, swap it when it fails, repair it and take it back. For organizations with high-value or high-volume equipment across many locations.</p>
     <div class="actions">${CTA()}<a class="tlink" href="/asset-lifecycle/">See how it works ${ic.arrow}</a></div>
     <div class="hero-chip"><b>36</b> years in business</div>
+    <div class="hero-kit"><span class="hk-l">Equipment we look after</span><div class="hk-row">${[
+      ['technology', 'Servers and network gear'], ['health-care', 'Hospital computer carts'],
+      ['manufacturing', 'Factory controls (PLCs)'], ['retail', 'POS terminals and card readers'],
+    ].map(([s, t]) => `<a href="/industries/${s}/">${t}</a>`).join('')}</div></div>
   </div>
   ${slide6Frame}
 </div></section>
@@ -192,13 +234,18 @@ page({ path: '/', cur: 'home',
 </div></div></section>
 
 <section class="sec" id="industries"><div class="wrap">
-  <div class="sec-head rv"><div class="eyebrow">Industries served</div><h2>Built for equipment that has to keep working.</h2>
-    <p>Four industries, each with its own page. Find yours and see exactly what we do with your equipment.</p></div>
+  <div class="sec-head rv"><div class="eyebrow">Find where you fit</div><h2>Built for equipment that has to keep working.</h2>
+    <p>Start with your industry, or with the job you need done. Each one has its own page that says exactly what we do.</p></div>
   <div class="ind-grid" data-stagger>${industries.map(x => `
     <a class="ind" href="/industries/${x.slug}/"><div class="ph">${photo(x.slug)}</div>
       <div class="ind-body"><h3>${x.name}</h3><p>${x.card}</p><span class="more">Explore ${x.name} ${ic.arrow}</span></div></a>`).join('')}
   </div>
-  <div class="after rv">${CTA()}</div>
+  <div class="needs rv">
+    <div class="needs-head"><h3>Or start with what you need</h3><p>Pick the job. We'll show you how it works.</p></div>
+    <div class="needs-grid">${NEEDS.map(([slug, t, s]) => { const sv = services.find(v => v.slug === slug);
+      return `<a class="need" href="/services/${slug}/"><span class="need-ic">${ic[sv.icon]}</span><span class="need-t"><b>${t}</b><small>${s}</small></span><span class="need-go">${ic.arrow}</span></a>`; }).join('')}</div>
+    <div class="needs-foot">${CTA()}<p>Not sure where you fit? Tell us about your equipment, or call <a href="${TEL}">${PHONE}</a>.</p></div>
+  </div>
 </div></section>
 
 <section class="sec chapter" id="challenge"><div class="wrap ch-grid">
@@ -274,6 +321,7 @@ page({ path: '/solutions/', cur: 'solutions',
       <div class="links">${s.svcs.map(k => `<a class="chip" href="/services/${k}/">${svc[k].name} ${ic.arrow.replace('<svg', '<svg width="14" height="14"')}</a>`).join('')}</div></div>
   </div>`).join('')}
 </div></section>
+${whereNext([DEST.services, DEST.lifecycle, DEST.caseStudy])}
 ${ctaBand()}` });
 
 /* ---------------- SERVICES LIST ---------------- */
@@ -288,6 +336,7 @@ page({ path: '/services/', cur: 'services',
 </div>
 <p style="margin-top:26px;color:var(--mute);font-size:15px">Spelling of "Advanced Exchange": ${tbc(20, '"Advanced Exchange" or "Advanced Exchanges"?')}</p>
 </div></section>
+${whereNext([DEST.lifecycle, DEST.solutions, DEST.caseStudy])}
 ${ctaBand()}` });
 
 /* ---------------- SERVICE PAGES ---------------- */
@@ -304,6 +353,7 @@ ${s.flow ? `<section class="sec" style="padding:60px 0 0"><div class="wrap"><div
 </div>
   ${related.length ? `<div class="rv" style="margin-top:50px"><div class="eyebrow">Also in ${s.group}</div><div class="links" style="display:flex;flex-wrap:wrap;gap:10px">${related.map(r => `<a class="chip" href="/services/${r.slug}/">${r.name}</a>`).join('')}<a class="chip" href="/services/">All services</a></div></div>` : ''}
 </div></section>
+${whereNext([...services.filter(v => v.group === s.group && v.slug !== s.slug).slice(0, 2).map(v => svcDest(v.slug)), DEST.about], 'Related to ' + s.name)}
 ${ctaBand()}` });
 }
 
@@ -332,6 +382,7 @@ for (const x of industries) {
   <div class="sec-head rv"><div class="eyebrow">Services for ${x.name}</div><h2>Where most ${x.name.toLowerCase()} customers start.</h2></div>
   <div class="svc-list" data-stagger>${x.svcs.map(k => { const s = svc[k]; return `<a class="svc-row" href="/services/${s.slug}/"><span class="ic">${ic[s.icon]}</span><div><h3>${s.name}</h3><p>${s.short}</p></div><span class="more">Learn more ${ic.arrow}</span></a>`; }).join('')}</div>
 </div></section>
+${whereNext([DEST.lifecycle, svcDest(x.svcs[0]), x.caseStudy ? DEST.caseStudy : DEST.about], 'Next for ' + x.name.toLowerCase() + ' teams')}
 ${ctaBand(`Running ${x.name.toLowerCase()} equipment across many sites?`)}` });
 }
 
@@ -352,6 +403,7 @@ page({ path: '/asset-lifecycle/', cur: 'lifecycle',
     ${s.item ? `<p>${tbc(s.item, 'recycling or disposal: does BCS do it, or recover only?')}</p>` : ''}
     <div class="links">${s.svcs.map(k => `<a class="chip" href="/services/${k}/">${svc[k].name}</a>`).join('')}</div></div>`).join('')}
 </div></div></section>
+${whereNext([DEST.services, DEST.caseStudy, DEST.about])}
 ${ctaBand('Start at the stage that matters most.')}` });
 
 /* ---------------- CASE STUDIES ---------------- */
@@ -364,6 +416,7 @@ page({ path: '/case-studies/', cur: 'cases',
   <a class="casecard rv" href="/case-studies/retail-card-reader-diagnostics/"><div class="ph">${photo('retail')}</div>
     <div class="body"><div class="eyebrow line">Retail · Depot repair · RMA</div><h2 style="font-size:32px">Cutting no-fault-found returns on card readers</h2><div class="big">4 in 10</div><p style="color:var(--mute)">returned card readers had no fault once we tested them.</p><span class="more">Read the case study ${ic.arrow}</span></div></a>
 </div></section>
+${whereNext([indDest('retail'), svcDest('depot-repair'), DEST.about])}
 ${ctaBand()}` });
 
 page({ path: '/case-studies/retail-card-reader-diagnostics/', cur: 'cases',
@@ -387,6 +440,7 @@ page({ path: '/case-studies/retail-card-reader-diagnostics/', cur: 'cases',
   <h2>Services used</h2>
   <div style="display:flex;flex-wrap:wrap;gap:10px"><a class="chip" href="/services/depot-repair/">Reconditioning & Depot Repair</a><a class="chip" href="/services/rma-management/">RMA Management</a><a class="chip" href="/services/advanced-exchange/">Advanced Exchange</a><a class="chip" href="/industries/retail/">Retail</a></div>
 </div></section>
+${whereNext([indDest('retail'), svcDest('depot-repair'), DEST.lifecycle])}
 ${ctaBand('Seeing returns with no fault?')}` });
 
 /* ---------------- ABOUT ---------------- */
@@ -415,6 +469,7 @@ page({ path: '/about-us/', cur: 'about',
   <div class="sec-head rv"><div class="eyebrow">Testimonials</div><h2>In our customers' words.</h2></div>
   <div class="quotes" data-stagger>${quotes.map(([q, a]) => `<figure class="q">${ic.quote}<blockquote>${q}</blockquote><figcaption>${a}</figcaption></figure>`).join('')}</div>
 </div></section>
+${whereNext([DEST.services, DEST.caseStudy, DEST.lifecycle])}
 ${ctaBand()}` });
 
 /* ---------------- CONTACT ---------------- */
@@ -431,7 +486,8 @@ page({ path: '/contact/', cur: 'contact',
     <div style="margin-top:14px">${nextSteps}</div>
   </div>
   <div>${contactForm('contact-form')}</div>
-</div></section>` });
+</div></section>
+${whereNext([DEST.lifecycle, DEST.caseStudy, DEST.services], 'Not ready to talk yet?')}` });
 
 /* ---------------- ASSETS + REDIRECTS ---------------- */
 mkdirSync(join(OUT, 'assets'), { recursive: true });

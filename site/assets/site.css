@@ -67,7 +67,7 @@ p{margin:0 0 1em}
 .open>.dd{opacity:1;visibility:visible;transform:none}
 .dd a{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;padding:10px;border-radius:12px}
 .dd a .ic{width:44px;height:44px;border-radius:12px;background:var(--soft);color:var(--blue);display:grid;place-items:center}
-.dd a .ic svg{width:34px;height:34px}
+.dd a .ic svg{width:22px;height:22px}
 .dd a span b{display:block;font:600 15px/1.2 var(--b);color:var(--navy)}
 .dd a span small{display:block;font:400 13px/1.35 var(--b);color:var(--mute);margin-top:3px}
 .nav .btn{padding:14px 18px;font-size:15px;margin-left:6px;flex:none}
@@ -458,3 +458,49 @@ h3{font-weight:600;letter-spacing:-.02em}
 .dd a span b{transition:color .2s}
 .menu .dd a:hover span b{color:var(--blue)}
 .dd a + a{margin-top:2px}
+
+/* ==== Journey: hero equipment links, "start with what you need", "where to next" ==== */
+.hero-kit{margin-top:34px;padding-top:22px;border-top:1px solid var(--line);max-width:560px}
+.hk-l{display:block;font:500 13.5px/1 var(--b);color:var(--mute);margin-bottom:12px}
+.hk-row{display:flex;flex-wrap:wrap;gap:8px}
+.hk-row a{font:500 14px/1 var(--b);color:var(--navy);text-decoration:none;padding:10px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);transition:border-color .2s,color .2s,transform .2s}
+.hk-row a:hover{border-color:rgba(31,79,224,.35);color:var(--blue);transform:translateY(-1px)}
+
+.needs{margin-top:64px;padding:40px;border-radius:var(--r-xl);background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-s)}
+.needs-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin-bottom:24px}
+.needs-head h3{font-size:24px;font-weight:600;letter-spacing:-.025em}
+.needs-head p{margin:0;color:var(--mute)}
+.needs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.need{display:flex;align-items:center;gap:14px;padding:16px;border-radius:16px;border:1px solid var(--line);text-decoration:none;color:var(--navy);background:#fbfaf7;transition:border-color .25s,background .25s,transform .35s cubic-bezier(.22,1,.36,1)}
+.need:hover{border-color:rgba(31,79,224,.3);background:#fff;transform:translateY(-2px)}
+.need-ic{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--soft);color:var(--blue);transition:background .25s,color .25s}
+.need-ic svg{width:20px;height:20px}
+.need:hover .need-ic{background:var(--blue);color:#fff}
+.need-t{flex:1;min-width:0}
+.need-t b{display:block;font:600 16px/1.25 var(--b);letter-spacing:-.01em}
+.need-t small{display:block;font:400 14px/1.4 var(--b);color:var(--mute);margin-top:4px}
+.need-go{flex:none;color:#9aa3b5;transition:color .2s,transform .2s}.need-go svg{width:16px;height:16px}
+.need:hover .need-go{color:var(--blue);transform:translateX(3px)}
+.needs-foot{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}
+.needs-foot p{margin:0;color:var(--mute)}
+.needs-foot a:not(.btn){color:var(--navy);font-weight:600}
+
+.onward{padding:96px 0 40px}
+.onward-head{margin-bottom:34px}
+.onward-head h2{font-size:clamp(28px,3vw,40px)}
+.onward-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.onward-card{position:relative;display:flex;flex-direction:column;gap:8px;padding:26px 26px 60px;border-radius:var(--r-l);background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-s);text-decoration:none;color:var(--navy);transition:transform .45s cubic-bezier(.22,1,.36,1),border-color .3s,box-shadow .45s}
+.onward-card:hover{transform:translateY(-4px);border-color:rgba(31,79,224,.25);box-shadow:var(--shadow)}
+.nc-l{font:500 13.5px/1 var(--b);color:var(--blue)}
+.onward-card b{font:600 21px/1.2 var(--h);letter-spacing:-.025em}
+.nc-t{font-size:15px;line-height:1.5;color:var(--mute)}
+.nc-go{position:absolute;left:26px;bottom:22px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);color:var(--navy);transition:background .25s,color .25s,border-color .25s}
+.nc-go svg{width:15px;height:15px}
+.onward-card:hover .nc-go{background:var(--blue);border-color:var(--blue);color:#fff}
+
+@media (max-width:1180px){.needs-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){
+  .needs{padding:24px 18px;margin-top:44px}.needs-grid{grid-template-columns:1fr}
+  .hero-kit{margin-top:26px}.hk-row a{font-size:13.5px;padding:9px 12px}
+  .onward{padding:70px 0 20px}
+}
