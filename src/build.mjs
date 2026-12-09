@@ -451,10 +451,12 @@ writeFileSync(join(OUT, 'redirects.json'), JSON.stringify(redirects, null, 1));
 if (BASE) {
   // GitHub Pages has no server redirects: stand in with small forwarding pages at the old URLs.
   for (const [f, t] of redirects) {
-    if (/\.[a-z0-9]+$/i.test(f)) continue;
-    const dir = join(OUT, f); mkdirSync(dir, { recursive: true });
-    if (existsSync(join(dir, 'index.html'))) continue;
-    writeFileSync(join(dir, 'index.html'), `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Moved</title><meta http-equiv="refresh" content="0;url=${BASE}${t}"><link rel="canonical" href="${BASE}${t}"></head><body><p>This page has moved to <a href="${BASE}${t}">${t}</a>.</p></body></html>`);
+    const isHtml = /\.html?$/i.test(f);
+    if (/\.[a-z0-9]+$/i.test(f) && !isHtml) continue; // .php etc. cannot be served as HTML on Pages
+    const file = isHtml ? join(OUT, f) : join(OUT, f, 'index.html');
+    if (existsSync(file)) continue;
+    mkdirSync(dirname(file), { recursive: true });
+    writeFileSync(file, `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Moved</title><meta http-equiv="refresh" content="0;url=${BASE}${t}"><link rel="canonical" href="${BASE}${t}"></head><body><p>This page has moved to <a href="${BASE}${t}">${t}</a>.</p></body></html>`);
   }
   writeFileSync(join(OUT, '.nojekyll'), '');
   writeFileSync(join(OUT, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
