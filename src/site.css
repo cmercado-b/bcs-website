@@ -448,3 +448,13 @@ h3{font-weight:600;letter-spacing:-.02em}
 
 /* chapter band: warm white instead of pure white */
 .chapter{background:#fbfaf7}
+
+/* Industries dropdown: quiet hover (the pill rule above was leaking into these rows) */
+.dd{min-width:360px;padding:8px;border-radius:20px}
+.menu .dd a{border-radius:14px;padding:12px;gap:14px;align-items:start;color:var(--navy);background:none;transition:background .2s}
+.menu .dd a:hover{background:#f4f5f8;color:var(--navy)}
+.dd a .ic{transition:background .2s,color .2s}
+.menu .dd a:hover .ic{background:var(--blue);color:#fff}
+.dd a span b{transition:color .2s}
+.menu .dd a:hover span b{color:var(--blue)}
+.dd a + a{margin-top:2px}

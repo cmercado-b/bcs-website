@@ -4,11 +4,13 @@
   let t;
   dds.forEach(li => {
     const b = li.querySelector('button');
+    let hoveredAt = 0;
     const open = () => { clearTimeout(t); li.classList.add('open'); b.setAttribute('aria-expanded', 'true'); };
     const close = () => { li.classList.remove('open'); b.setAttribute('aria-expanded', 'false'); };
-    li.addEventListener('mouseenter', open);
+    li.addEventListener('mouseenter', () => { hoveredAt = Date.now(); open(); });
     li.addEventListener('mouseleave', () => { t = setTimeout(close, 150); });
-    b.addEventListener('click', () => li.classList.contains('open') ? close() : open());
+    // A click straight after the hover opened it should not close it again.
+    b.addEventListener('click', () => { if (li.classList.contains('open') && Date.now() - hoveredAt > 600) close(); else open(); });
     li.addEventListener('focusout', e => { if (!li.contains(e.relatedTarget)) close(); });
   });
   document.addEventListener('keydown', e => {
